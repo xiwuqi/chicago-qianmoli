@@ -1,0 +1,85 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>芝城阡陌里 (Canvas Edition)</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        .view-all-btn-container {
+            text-align: center;
+            margin-top: 50px;
+        }
+        .view-all-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #333;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .view-all-btn:hover {
+            background-color: #b99554;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">芝城阡陌里</a>
+        <nav><a href="#about">关于</a><a href="#episodes">见证集</a><a href="#contact">联系</a></nav>
+    </header>
+
+    <section class="hero">
+        <canvas id="hero-canvas"></canvas> <div class="hero-content container"> <h1>芝城阡陌里</h1>
+            <p>In the Paths of Chicago</p>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2>关于「芝城阡陌里」</h2>
+            <p>“阡陌”，古典田园的路径，交织于芝加哥这座现代化的钢铁都市网格中。<br>本项目致力于探寻那些隐藏在城市经纬线下的属灵踪迹。我们记录下那些曾在或正在这座城市里，用生命见证信仰的人物故事。每一集Vlog，都是一条通往历史与内心深处的小径，邀请您与我们一同在这座巨肩之城里，安静地行走与寻觅。</p>
+        </div>
+    </section>
+
+    <section id="episodes" class="episodes">
+    <div class="container">
+        <h2 class="section-title">见证集 (Episodes)</h2>
+        <div class="video-grid">
+
+            {% for episode in episodes %}
+            <a href="{% url 'episode_detail' slug=episode.slug %}" class="video-card">
+                <div class="thumbnail-container">
+                    <img src="{{ episode.thumbnail.url }}" alt="{{ episode.title }}" class="video-thumbnail">
+                </div>
+                <div class="video-info">
+                    <h3>{{ episode.title }}</h3>
+                    <p>{{ episode.description }}</p>
+                </div>
+            </a>
+            {% empty %}
+            <p style="text-align: center; width: 100%; color: #888;">即将上线，敬请期待...</p>
+            {% endfor %}
+
+        </div>
+
+        <div class="view-all-btn-container">
+            <a href="{% url 'episode_list' %}" class="view-all-btn">查看所有见证</a>
+        </div>
+
+    </div>
+    </section>
+
+    <footer id="contact">
+        <p>&copy; 2025 芝城阡陌里. All Rights Reserved.</p>
+        <p>一个关于信仰、城市与生命故事的影像记录计划。</p>
+        <p>联系邮箱：<a href="mailto:qiyuewuxi@yeah.net">qiyuewuxi@yeah.net</a></p>
+    </footer>
+    <script src="{% static 'js/canvas_animation.js' %}"></script>
+
+</body>
+</html>

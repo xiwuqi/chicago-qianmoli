@@ -1,0 +1,230 @@
+/* static/css/style.css */
+
+/* --- 字体引入 (Google Fonts) --- */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400&family=Noto+Sans+SC:wght@300;400&family=Source+Serif+Pro:ital,wght@0,400;0,600;1,400&display=swap');
+
+/* --- 全局样式 --- */
+body {
+    font-family: 'Lato', 'Noto Sans SC', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f2;
+    color: #333;
+    line-height: 1.8;
+    font-weight: 300;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* --- 头部与导航 --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.logo {
+    font-family: 'Source Serif Pro', serif;
+    font-size: 24px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #333;
+}
+
+nav a {
+    text-decoration: none;
+    color: #555;
+    margin-left: 20px;
+    font-weight: 400;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #b99554;
+}
+
+/* --- 主视觉区域 (Hero) --- */
+.hero {
+    position: relative;
+    text-align: center;
+    padding: 120px 20px;
+    background-color: #1a1a1a;
+    color: white;
+    overflow: hidden;
+}
+
+#hero-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-family: 'Source Serif Pro', serif;
+    font-size: 52px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+}
+
+.hero p {
+    font-size: 18px;
+    font-style: italic;
+    max-width: 600px;
+    margin: 0 auto;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+    font-weight: 300;
+}
+
+/* --- 内容区域 --- */
+.about {
+    text-align: center;
+    padding: 80px 20px;
+    background-color: #fff;
+}
+
+.about h2 {
+    font-family: 'Source Serif Pro', serif;
+    font-weight: 600;
+    font-size: 32px;
+    margin-bottom: 20px;
+    position: relative;
+    display: inline-block;
+}
+
+.about h2::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 2px;
+    background-color: #b99554;
+    margin: 15px auto 0;
+}
+
+.about p {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 16px;
+}
+
+.episodes {
+    padding: 60px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-family: 'Source Serif Pro', serif;
+    font-size: 32px;
+    margin-bottom: 60px;
+    font-weight: 600;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.video-card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: box-shadow 0.3s, transform 0.3s;
+    /* --- [修改] --- */
+    text-decoration: none; /* 移除卡片作为链接时的下划线 */
+    color: inherit;       /* 让卡片内的文字继承父元素颜色，而不是链接的默认蓝色 */
+}
+
+.video-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+/* --- [新增] 鼠标悬停在卡片上时，标题颜色改变 --- */
+.video-card:hover .video-info h3 {
+    color: #b99554;
+}
+
+.thumbnail-container {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.video-thumbnail {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.video-card:hover .video-thumbnail {
+    transform: scale(1.05);
+}
+
+.video-info {
+    padding: 20px;
+}
+
+.video-info h3 {
+    font-family: 'Source Serif Pro', serif;
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-weight: 600;
+    /* --- [修改] --- */
+    color: #333; /* 明确将标题颜色设置为深灰色（黑色） */
+    transition: color 0.3s; /* 让颜色变化更平滑 */
+}
+
+.video-info p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 0;
+}
+
+/* --- 页脚 --- */
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: #333;
+    color: #aaa;
+}
+
+footer p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* --- 页脚链接样式 --- */
+footer a {
+    color: #aaa; /* 设置链接颜色与页脚普通文本颜色一致 */
+    text-decoration: underline; /* 保留或添加下划线以表明它是一个链接 */
+    transition: color 0.3s ease; /* 添加平滑的颜色过渡效果 */
+}
+
+footer a:hover {
+    color: #fff; /* 鼠标悬停时变为更亮的白色 */
+}

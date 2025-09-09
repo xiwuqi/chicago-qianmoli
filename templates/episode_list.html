@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>所有见证 - 芝城阡陌里</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <a href="{% url 'home' %}" class="logo">芝城阡陌里</a>
+        <nav>
+            <a href="{% url 'home' %}#about">关于</a>
+            <a href="{% url 'episode_list' %}">见证集</a>
+            <a href="{% url 'home' %}#contact">联系</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="episodes" style="background-color: #fff; min-height: 80vh;">
+            <div class="container">
+                <h2 class="section-title">所有见证 (All Episodes)</h2>
+                <div class="video-grid">
+
+                    {% for episode in episodes %}
+                    <a href="{% url 'episode_detail' slug=episode.slug %}" class="video-card">
+                        <div class="thumbnail-container">
+                            <img src="{{ episode.thumbnail.url }}" alt="{{ episode.title }}" class="video-thumbnail">
+                        </div>
+                        <div class="video-info">
+                            <h3>{{ episode.title }}</h3>
+                            <p>{{ episode.description }}</p>
+                        </div>
+                    </a>
+                    {% empty %}
+                    <p style="text-align: center; width: 100%; color: #888;">暂无内容，敬请期待...</p>
+                    {% endfor %}
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <p>&copy; 2025 芝城阡陌里. All Rights Reserved.</p>
+        <p>一个关于信仰、城市与生命故事的影像记录计划。</p>
+        <p>联系邮箱：<a href="mailto:qiyuewuxi@yeah.net">qiyuewuxi@yeah.net</a></p>
+    </footer>
+
+</body>
+</html>
